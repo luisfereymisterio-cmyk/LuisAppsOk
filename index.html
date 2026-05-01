@@ -3,91 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Takt Line</title>
+    <title>PaperForge IE</title>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <div id="app">
-      <section class="game-shell">
-        <div class="topbar">
-          <div>
-            <p class="eyebrow">Simulador industrial</p>
-            <h1>Takt Line</h1>
-          </div>
-          <div class="goal-pill" id="shiftState">Turno listo</div>
-        </div>
-
-        <main class="play-layout">
-          <div class="playfield">
-            <div id="game"></div>
-            <div class="floating-hint" id="coachTip">
-              Ajusta operadores y ritmo para que el ciclo real quede cerca del takt time.
-            </div>
-          </div>
-
-          <aside class="hud">
-            <div class="metric-row">
-              <div>
-                <span>Takt</span>
-                <strong id="taktValue">48.0s</strong>
-              </div>
-              <div>
-                <span>Ciclo real</span>
-                <strong id="cycleValue">48.0s</strong>
-              </div>
-            </div>
-
-            <div class="gauge">
-              <div class="gauge-track">
-                <div class="gauge-fill" id="balanceGauge"></div>
-              </div>
-              <div class="gauge-labels">
-                <span>Lento</span>
-                <span>Balance</span>
-                <span>Rápido</span>
-              </div>
-            </div>
-
-            <div class="stats-grid">
-              <div><span>Demanda</span><strong id="demandValue">60</strong></div>
-              <div><span>Entregadas</span><strong id="deliveredValue">0</strong></div>
-              <div><span>WIP</span><strong id="wipValue">0</strong></div>
-              <div><span>Atraso</span><strong id="lateValue">0</strong></div>
-              <div><span>Scrap</span><strong id="scrapValue">0</strong></div>
-              <div><span>Score</span><strong id="scoreValue">100</strong></div>
-            </div>
-
-            <div class="controls">
-              <div class="control-line">
-                <label>Operadores</label>
-                <div class="stepper">
-                  <button id="operatorDown" aria-label="Quitar operador">-</button>
-                  <strong id="operatorValue">3</strong>
-                  <button id="operatorUp" aria-label="Agregar operador">+</button>
-                </div>
-              </div>
-
-              <div class="control-line">
-                <label>Ritmo de alimentación</label>
-                <div class="stepper">
-                  <button id="paceDown" aria-label="Reducir ritmo">-</button>
-                  <strong id="paceValue">1.00x</strong>
-                  <button id="paceUp" aria-label="Aumentar ritmo">+</button>
-                </div>
-              </div>
-
-              <div class="control-line">
-                <label>Calidad</label>
-                <button class="toggle" id="qualityButton">Inspección normal</button>
-              </div>
-
-              <button class="primary" id="startButton">Iniciar turno</button>
-              <button class="secondary" id="resetButton">Reiniciar</button>
-            </div>
-          </aside>
-        </main>
-      </section>
-    </div>
+    <div id="app"></div>
     <script src="./src/app.js"></script>
   </body>
 </html>
