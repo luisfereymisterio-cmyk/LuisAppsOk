@@ -1,0 +1,276 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0d1717;
+  color: #f5f0dc;
+  --panel: rgba(19, 33, 32, 0.9);
+  --panel-strong: #182b2a;
+  --line: rgba(204, 227, 216, 0.2);
+  --mint: #72d6bd;
+  --amber: #f0b45a;
+  --red: #ef6f5c;
+  --ink: #0d1717;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 22% 0%, rgba(114, 214, 189, 0.12), transparent 30%),
+    linear-gradient(145deg, #0d1717 0%, #172525 48%, #101817 100%);
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  min-height: 100vh;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 0.94;
+}
+
+.goal-pill {
+  border: 1px solid var(--line);
+  background: rgba(240, 180, 90, 0.13);
+  color: #ffe5b9;
+  padding: 10px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.play-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.playfield {
+  position: relative;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  background: #122323;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#game canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.floating-hint {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  max-width: min(560px, calc(100% - 36px));
+  padding: 12px 14px;
+  border: 1px solid rgba(114, 214, 189, 0.28);
+  background: rgba(10, 19, 18, 0.74);
+  color: #d9f0e8;
+  font-weight: 750;
+}
+
+.hud {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric-row > div,
+.stats-grid > div {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+span {
+  display: block;
+  color: #a9c4ba;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.42rem;
+}
+
+.gauge {
+  display: grid;
+  gap: 8px;
+}
+
+.gauge-track {
+  height: 18px;
+  background: #0c1515;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  width: 50%;
+  height: 100%;
+  background: var(--mint);
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.gauge-fill.warning {
+  background: var(--amber);
+}
+
+.gauge-fill.danger {
+  background: var(--red);
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.control-line {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  color: #dbece5;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  background: #0d1717;
+  border: 1px solid var(--line);
+}
+
+.stepper button {
+  min-height: 44px;
+  background: #26443f;
+  color: #effaf6;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.stepper strong {
+  margin: 0;
+  text-align: center;
+}
+
+.toggle,
+.primary,
+.secondary {
+  min-height: 46px;
+  font-weight: 900;
+}
+
+.toggle {
+  background: #223635;
+  border: 1px solid var(--line);
+  color: #e7f5ef;
+}
+
+.toggle.is-on {
+  background: #315f55;
+  color: #ffffff;
+}
+
+.primary {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: #f5f0dc;
+}
+
+@media (max-width: 900px) {
+  .game-shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .play-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .playfield {
+    min-height: 390px;
+  }
+
+  .hud {
+    min-height: auto;
+  }
+}
